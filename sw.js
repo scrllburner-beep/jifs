@@ -1,5 +1,5 @@
-const cacheName = 'loopdeck-7483fb1fa49a9a0f'
-const files = ["/jifs/192.png","/jifs/512.png","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-B-TYAZmi.js","/jifs/assets/index-sr9xSm4j.css","/jifs/assets/maker-CgkrYvBn.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
+const cacheName = 'loopdeck-308afa5dfe010c35'
+const files = ["/jifs/192.png","/jifs/512.png","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-DKJD9NBh.css","/jifs/assets/index-DSthV_w3.js","/jifs/assets/maker-BefsM5ak.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
 const root = new URL(self.registration.scope)
 self.addEventListener('install', (e) =>
   e.waitUntil(
