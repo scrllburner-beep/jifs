@@ -1,5 +1,5 @@
-const cacheName = 'loopdeck-308afa5dfe010c35'
-const files = ["/jifs/192.png","/jifs/512.png","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-DKJD9NBh.css","/jifs/assets/index-DSthV_w3.js","/jifs/assets/maker-BefsM5ak.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
+const cacheName = 'loopdeck-b792d8ae2939dad1'
+const files = ["/jifs/192.png","/jifs/512.png","/jifs/JIFS-Gallery-v3.zip","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-CE-Gr0p6.js","/jifs/assets/index-bD2iVL5N.css","/jifs/assets/maker-Cp8KEAes.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
 const root = new URL(self.registration.scope)
 self.addEventListener('install', (e) =>
   e.waitUntil(
@@ -59,7 +59,23 @@ self.addEventListener('fetch', (e) => {
   }
   if (u.origin !== location.origin || e.request.method !== 'GET') return
   if (!u.pathname.startsWith(root.pathname)) return
-  const key = e.request.mode === 'navigate' ? root.pathname + 'index.html' : u.pathname
+  if (u.pathname.endsWith('.zip')) return
+  // Prefer the current app on a new visit. The installed shell still works offline.
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      (async () => {
+        const cached = await (await caches.open(cacheName)).match(root.pathname + 'index.html')
+        const fresh = fetch(e.request, { cache: 'no-cache' }).then((r) => (r.ok || !cached ? r : cached))
+        if (!cached) return fresh
+        return Promise.race([
+          fresh.catch(() => cached),
+          new Promise((resolve) => setTimeout(() => resolve(cached), 3500)),
+        ])
+      })(),
+    )
+    return
+  }
+  const key = u.pathname
   if (!files.includes(key)) {
     if (key.startsWith(root.pathname + 'assets/'))
       e.respondWith(caches.match(key).then((hit) => hit || fetch(e.request)))
