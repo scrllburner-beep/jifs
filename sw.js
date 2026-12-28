@@ -1,5 +1,5 @@
-const cacheName = 'loopdeck-04ebaa7fb4961450'
-const files = ["/jifs/192.png","/jifs/512.png","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-CFLWc2qO.css","/jifs/assets/index-Cw0VcqH-.js","/jifs/assets/maker-5cQTI1wC.js","/jifs/assets/maker-BMknsHS9.css","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/assets/src-yDhe5Lbj.js","/jifs/assets/vision_bundle-CdWTY0Fl.js","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
+const cacheName = 'loopdeck-c1ae70b1e135febf'
+const files = ["/jifs/192.png","/jifs/512.png","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-BkJt-iue.css","/jifs/assets/index-ZBfZYDyJ.js","/jifs/assets/maker-B9yh4dCD.js","/jifs/assets/maker-BMknsHS9.css","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/assets/src-CskQaNqB.js","/jifs/assets/vision_bundle-CdWTY0Fl.js","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
 const root = new URL(self.registration.scope)
 self.addEventListener('install', (e) =>
   e.waitUntil(
@@ -67,7 +67,7 @@ self.addEventListener('fetch', (e) => {
   }
   if (u.origin !== location.origin || e.request.method !== 'GET') return
   if (!u.pathname.startsWith(root.pathname)) return
-  if (u.pathname.endsWith('.zip')) return
+  if (u.pathname.endsWith('.zip') || u.pathname.endsWith('.shortcut')) return
   // Prefer the current app on a new visit. The installed shell still works offline.
   if (e.request.mode === 'navigate') {
     e.respondWith(
