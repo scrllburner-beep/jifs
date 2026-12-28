@@ -1,5 +1,5 @@
-const cacheName = 'loopdeck-a37cfd7a4d52746b'
-const files = ["/jifs/192.png","/jifs/512.png","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-GtEksaTz.js","/jifs/assets/index-uzc8gjkO.css","/jifs/assets/maker-CpR7EgDq.css","/jifs/assets/maker-DdvUQqhC.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/assets/vision_bundle-BxCczzgC.js","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
+const cacheName = 'loopdeck-3d687e9467ec063a'
+const files = ["/jifs/192.png","/jifs/512.png","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-De9Fkppn.js","/jifs/assets/index-tyPdUrP3.css","/jifs/assets/maker-CpR7EgDq.css","/jifs/assets/maker-cudg4B2F.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/assets/vision_bundle-BxCczzgC.js","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
 const root = new URL(self.registration.scope)
 self.addEventListener('install', (e) =>
   e.waitUntil(
