@@ -1,5 +1,5 @@
-const cacheName = 'loopdeck-b792d8ae2939dad1'
-const files = ["/jifs/192.png","/jifs/512.png","/jifs/JIFS-Gallery-v3.zip","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-CE-Gr0p6.js","/jifs/assets/index-bD2iVL5N.css","/jifs/assets/maker-Cp8KEAes.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
+const cacheName = 'loopdeck-13365fe0f709041b'
+const files = ["/jifs/192.png","/jifs/512.png","/jifs/JIFS-Gallery-v3.zip","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-BPECmnOs.js","/jifs/assets/index-YNll_JtZ.css","/jifs/assets/maker-CEOZZFo-.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
 const root = new URL(self.registration.scope)
 self.addEventListener('install', (e) =>
   e.waitUntil(
