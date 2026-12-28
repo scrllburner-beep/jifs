@@ -1,5 +1,5 @@
-const cacheName = 'loopdeck-4fb9369f9b5a20f6'
-const files = ["/jifs/192.png","/jifs/512.png","/jifs/JIFS-Gallery-v3.zip","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-5ZloQ4Ar.css","/jifs/assets/index-BCZ80LpG.js","/jifs/assets/maker-CpR7EgDq.css","/jifs/assets/maker-CxfPKeaA.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/assets/vision_bundle-BxCczzgC.js","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
+const cacheName = 'loopdeck-748edf2e81c90efe'
+const files = ["/jifs/192.png","/jifs/512.png","/jifs/JIFS-Gallery-v3.zip","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-C4fGC67D.css","/jifs/assets/index-CE9yBhMj.js","/jifs/assets/maker-CpR7EgDq.css","/jifs/assets/maker-D0d_AYio.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/assets/vision_bundle-BxCczzgC.js","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
 const root = new URL(self.registration.scope)
 self.addEventListener('install', (e) =>
   e.waitUntil(
