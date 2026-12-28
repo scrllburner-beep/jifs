@@ -1,5 +1,5 @@
-const cacheName = 'loopdeck-13365fe0f709041b'
-const files = ["/jifs/192.png","/jifs/512.png","/jifs/JIFS-Gallery-v3.zip","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-BPECmnOs.js","/jifs/assets/index-YNll_JtZ.css","/jifs/assets/maker-CEOZZFo-.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
+const cacheName = 'loopdeck-271828e2d66855b7'
+const files = ["/jifs/192.png","/jifs/512.png","/jifs/JIFS-Gallery-v3.zip","/jifs/assets/convert.worker-BGSHAyAG.js","/jifs/assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2","/jifs/assets/index-DV3Bl_gb.js","/jifs/assets/index-YNll_JtZ.css","/jifs/assets/maker-B2Qf4xMb.css","/jifs/assets/maker-CsVFxUX_.js","/jifs/assets/space-grotesk-latin-wght-normal-DricC6y7.woff2","/jifs/index.html","/jifs/logo.svg","/jifs/manifest.webmanifest","/jifs/touch.png"]
 const root = new URL(self.registration.scope)
 self.addEventListener('install', (e) =>
   e.waitUntil(
@@ -24,6 +24,14 @@ async function receiveFiles(request) {
   try {
     const data = await request.formData()
     const media = data.getAll('media').filter((f) => f instanceof File && /^(image|video)\//.test(f.type))
+    if (!media.length) {
+      const link = ['url', 'text', 'title']
+        .map((k) => data.get(k))
+        .filter((v) => typeof v === 'string')
+        .join(' ')
+        .match(/https:\/\/[^\s<>"']{1,4096}/i)?.[0]
+      if (link) return Response.redirect(root.href + '?edit=1#share=' + encodeURIComponent(link), 303)
+    }
     if (!media.length || media.length > 24 || media.reduce((n, f) => n + f.size, 0) > 120000000) throw Error()
     const files = []
     for (const file of media) files.push({ name: file.name, type: file.type, bytes: await file.arrayBuffer() })
